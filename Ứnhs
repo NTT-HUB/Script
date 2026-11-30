@@ -1,0 +1,18 @@
+Write-Host "=== FIX MICROPHONE ===" -ForegroundColor Cyan
+
+# Restart Windows Audio
+Restart-Service Audiosrv -Force
+Restart-Service AudioEndpointBuilder -Force
+
+# Open Windows Microphone Privacy
+Start-Process "ms-settings:privacy-microphone"
+
+Start-Sleep -Seconds 2
+
+# Open Chrome Microphone Settings
+Start-Process "chrome.exe" -ArgumentList "chrome://settings/content/microphone"
+
+# Open Sound Settings
+Start-Process "ms-settings:sound"
+
+Write-Host "Da khoi dong lai Audio va mo cai dat Microphone!" -ForegroundColor Green
